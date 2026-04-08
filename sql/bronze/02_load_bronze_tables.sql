@@ -34,8 +34,8 @@
 -- ETAPA 2: CARGA DOS DADOS JSON BRUTOS
 -- =====================================
 -- Executado via terminal, os seguintes comandos:
--- \COPY temp_customers(data) FROM 'data/bronze/customers.json';
--- \COPY temp_orders(data) FROM 'data/bronze/orders.json';
+-- \COPY temp_customers(data) FROM 'data/bronze/customers.jsonl';
+-- \COPY temp_orders(data) FROM 'data/bronze/orders.jsonl';
 
 -- ===================================
 -- ETAPA 3: INSERT NAS TABELAS BRONZE
