@@ -30,7 +30,7 @@ SELECT
     COUNT(DISTINCT shopify_id) AS qtd_produtos_unicos
 FROM bronze.products;
 
--- Checar duplicidade em shopify_id
+-- Checar duplicidade em shopify_id (mantido mesmo sem ocorrência, pois qtd_linhas = qtd_produtos_unicos, para monitoramento futuro)
 SELECT
     shopify_id,
     COUNT(*) AS qtd_ocorrencias
@@ -91,7 +91,7 @@ FROM bronze.products p
 CROSS JOIN LATERAL jsonb_array_elements(p.payload -> 'variants') AS v
 ORDER BY (v ->> 'price')::numeric DESC;
 
--- Verificar consistência de handle
+-- Verificar duplicidade de handle
 SELECT
     payload ->> 'handle' AS handle,
     COUNT(*) AS qtd
